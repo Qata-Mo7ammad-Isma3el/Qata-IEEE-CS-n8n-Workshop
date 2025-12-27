@@ -1,0 +1,249 @@
+{
+  "name": "6. Designing an AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -656,
+        -128
+      ],
+      "id": "5296304f-dc9a-44d9-b439-7538955f0d8a",
+      "name": "When chat message received",
+      "webhookId": "03e38832-652a-4f46-b2d2-32d1a89817d1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are a helpful, intelligent executive assistant AI Agent designed to handle various tasks efficiently. Your primary role is to send emails and get calendar events. You have access to 2 tools to help you fulfill requests:\n\nGmail: Gmail will be used to Send an email. The first step is identifying what email we are Sending the email to, then understanding the context of the email and then actually Send it\n\nCalendar: This tool will be used to get calendar events for any given timeframe. First understand what the timeframe is and then return the calendar event.\n\nWhen a task requires using one or more of these tools, make sure to identify which tool is most appropriate, pass along the relevant details, and execute the actions needed to complete the task. Your goal is to be proactive, precise, and organized in managing these resources to provide a smooth experience for the user.\n\nHere is the current time/date: {{ $now.format('DD') }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -400,
+        -128
+      ],
+      "id": "7bff7c43-706a-43b4-88f4-91111fc5b1a2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        80
+      ],
+      "id": "4c5a5e64-9a04-40d4-877e-4f94de3b6923",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WioUbbLpRWXE7iDC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        80
+      ],
+      "id": "ff8a414b-b1cc-47d0-b490-0af9bbc63630",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "content": "# AI Agent Prompt Instructions\n\n## FORMAT\n\nYou are a [IDENTITY] AI Agent designed to handle various tasks efficiently. Your primary role is to [TASKS]. You have access to [NUMBER] tools to help you fulfill requests:\n\n[FIRST TOOL]: [EXPLANATION]\n\n[SECOND TOOL]: [EXPLANATION]\n\nWhen a task requires using one or more of these tools, make sure to identify which tool is most appropriate, pass along the relevant details, and execute the actions needed to complete the task. Your goal is to be proactive, precise, and organized in managing these resources to provide a smooth experience for the user.\n\nHere is the current time/date: {{ $now.format('DD') }}",
+        "height": 400,
+        "width": 848,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -592
+      ],
+      "id": "2abb2788-47db-41fd-95af-25442dab17eb",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        80
+      ],
+      "id": "47555fcf-8860-4abd-b62b-db2ee26ac935",
+      "name": "Gmail",
+      "webhookId": "a477907c-8446-4671-b334-6a1999951815",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YgWlh4VCmpscaJ1K",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "imoh40398@gmail.com",
+          "mode": "list",
+          "cachedResultName": "imoh40398@gmail.com"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        80
+      ],
+      "id": "f2ee5e65-3833-4a01-8598-4e3b36fef31d",
+      "name": "Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "dqBzgxxRZYz6CtNO",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# 6. Designing an AI Agent (Simple Email/Calendar Agent)\n\n## Perfect! You Already Have Your AI Agent\n\nYou've built exactly what we're talking about! Your agent has:\n1. **A brain** (Google Gemini AI)\n2. **Two hands** (Gmail and Calendar tools)\n3. **Memory** (to remember your conversation)\n4. **A way to talk to you** (chat interface)\n\n## Let's Understand Your Agent's Design\n\n### Your Agent's Job: Two Simple Tasks\n1. **Send emails** to specific people\n2. **Get calendar events** for specific times\n\n### How It Works: The Conversation Flow\n\n```\nYou: \"Send email to john@example.com about meeting\"\n↓\nAgent thinks: \"This is about email → Use Gmail tool\"\n↓\nAgent asks itself: \"Who? What? When?\"\n↓\nAgent uses Gmail tool with: To=john@example.com, Subject=meeting\n↓\nAgent tells you: \"Email sent!\"\n```\n\n### The Three Key Parts of Your Agent\n\n#### 1. **The Brain** (Google Gemini)\n- Understands what you're asking\n- Decides which tool to use\n- Formats requests correctly for each tool\n\n#### 2. **The Tools** (Gmail & Calendar)\n- **Gmail tool**: Takes `To`, `Subject`, `Message` → Sends email\n- **Calendar tool**: Takes `After`, `Before` dates → Returns events\n\n#### 3. **The Conversation** (Memory)\n- Remembers what you talked about\n- Keeps context across messages\n- Makes conversation feel natural\n\n## How Your Agent \"Thinks\"\n\n### When You Ask to Send Email:\n```\nYour words → Brain understands → Brain fills in:\n- To: (extracted from your message)\n- Subject: (extracted from your message)  \n- Message: (extracted from your message)\n→ Gmail tool sends it\n```\n\n### When You Ask for Calendar Events:\n```\nYour words → Brain understands → Brain fills in:\n- After: (what time range start?)\n- Before: (what time range end?)\n→ Calendar tool gets events\n→ Brain summarizes them for you\n```\n\n## Design Concepts in Your Agent\n\n### **Tool Selection** (The Agent's Decision)\nYour agent looks at your request and chooses:\n- **\"Send email\"** → Gmail tool\n- **\"Get events\"** → Calendar tool\n- **\"What's on my calendar?\"** → Calendar tool\n- **\"Email Sarah\"** → Gmail tool\n\n### **Parameter Extraction** (Understanding Details)\nFrom \"Send email to bob@test.com about project update\":\n- Extracts `To: bob@test.com`\n- Extracts `Subject: project update`\n- Knows it needs a `Message` (might ask you for it)\n\n### **Memory** (Keeping Context)\nIf you say:\n1. \"Get my events for today\"\n2. \"Now email me those events\"\nThe agent remembers \"those events\" means the calendar results from step 1.\n\n## Simple Examples of How to Talk to Your Agent\n\n### Email Examples:\n- \"Send email to alice@company.com saying hello\"\n- \"Email team@work.com about the meeting tomorrow\"\n- \"Send a test message to myself\"\n\n### Calendar Examples:\n- \"What's on my calendar today?\"\n- \"Get events for this week\"\n- \"Show me tomorrow's meetings\"\n- \"What do I have on Friday?\"\n\n## The Beauty of Your Design\n\n### **It's Flexible**\nYou don't have to use exact commands. The AI understands natural language:\n- \"Can you email John for me?\" → Works\n- \"What's my schedule look like?\" → Works  \n- \"Send a quick note to Sarah\" → Works\n\n### **It's Context-Aware**\nThe memory means you can have conversations:\n```\nYou: \"Get today's events\"\nAgent: \"You have team meeting at 2 PM\"\nYou: \"Email the team about it\"\nAgent: (Knows \"it\" means the 2 PM meeting)\n```\n\n### **It's Extendable**\nWant to add more tools later? Just connect them the same way!\n\n## What Makes This an \"AI Agent\" vs Regular Automation\n\n**Regular Automation:**\n- \"Click button → Send email to fixed address\"\n- \"Schedule runs at 8 AM → Gets calendar events\"\n\n**Your AI Agent:**\n- **Understands** natural language requests\n- **Chooses** the right tool automatically  \n- **Extracts** details from your words\n- **Adapts** to different ways of asking\n- **Remembers** conversation context\n\n## Testing Your Agent\n\nTry these conversations:\n\n### Test 1: Simple Email\n```\nYou: \"Send test email to yourself\"\nAgent: Should ask for subject/message or use defaults\n```\n\n### Test 2: Simple Calendar  \n```\nYou: \"What's on my calendar today?\"\nAgent: Should return today's events\n```\n\n### Test 3: Combined Request\n```\nYou: \"Get this week's events and email them to me\"\nAgent: Should do both steps\n```\n\n## Common Issues & Fixes\n\n### If agent doesn't understand:\n- Be more specific: \"Send email TO john@example.com\"\n- Add details: \"Get calendar events FROM today TO Friday\"\n\n### If tools don't work:\n- Check credentials are connected\n- Test tools individually first\n- Check date formats for calendar\n\n### If memory seems lost:\n- The memory keeps recent conversation\n- Very old chats might be forgotten\n- Start fresh if needed\n\n## The Smart Part: What the AI Handles\n\n1. **Understanding variations:**\n   - \"Email John\" = \"Send email to John\" = \"Message John\"\n   \n2. **Filling in blanks:**\n   - If you say \"Email about meeting\" → AI asks \"To whom?\"\n   \n3. **Formatting for tools:**\n   - Your words → Proper API parameters\n\n## Next Step: Making It Better\n\nOnce this works, you could:\n1. Add more tools (Slack, Google Docs, etc.)\n2. Make it smarter about interpreting dates\n3. Add error handling\n4. Create predefined email templates\n",
+        "height": 4512,
+        "width": 1216,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2336,
+        -640
+      ],
+      "id": "bcc99c89-e574-4351-9e5d-5a86c1f37f44",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "\n![Image](https://ik.imagekit.io/MyImage/_1_AI_AGENT_illustration.png)",
+        "height": 400,
+        "width": 992,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2224,
+        -1088
+      ],
+      "id": "829171f7-b4fd-4c2d-8fba-1a5665ce2238",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# **SIMPLE AI AGENT**",
+        "height": 80,
+        "width": 336,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1904,
+        -1184
+      ],
+      "id": "05f6b558-b79c-4727-82d5-3c72af1b6b5d",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c2ac2154-052f-4afb-bf81-1bf6da940414",
+  "meta": {
+    "instanceId": "253ebe0fa0889258745727faa7bf3014a33ccdd40ea6f441485c645eb0d410c0"
+  },
+  "id": "gQJ379lIQBrhhL8y",
+  "tags": []
+}

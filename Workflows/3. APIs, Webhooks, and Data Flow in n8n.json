@@ -1,0 +1,200 @@
+{
+  "name": "3. APIs, Webhooks, and Data Flow in n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## # 3. APIs, Webhooks, and Data Flow in n8n\n\nNow that you understand core concepts and have experimented with basic workflows, let's explore how n8n communicates with the outside world. This is where the real power of automation comes alive.\n\n## What are APIs?\n\n**API** stands for **Application Programming Interface**. Think of it as a \"menu\" that apps provide to interact with them. Instead of a human clicking buttons in a web interface, your code (or n8n) can \"order\" from this menu programmatically.\n\n### API Analogy\nImagine a restaurant:\n- **You (n8n)** are the customer\n- **API** is the menu and ordering system\n- **Kitchen (app/server)** prepares what you ordered\n- **Food (data)** is what you receive back\n\n### Common API Actions (CRUD)\nMost APIs support these basic operations:\n- **C**reate - Add new data\n- **R**ead - Get existing data  \n- **U**pdate - Modify existing data\n- **D**elete - Remove data\n\n### API Authentication\nAPIs usually require authentication to ensure only authorized users can access them. Common methods:\n- **API Keys** - Like a password you include in requests\n- **OAuth** - Secure token-based authentication (used by Google, Facebook, etc.)\n- **Basic Auth** - Username and password in the request header\n\n## What are Webhooks?\n\n**Webhooks** are \"reverse APIs.\" Instead of you asking for data, you give an app a URL to send data to when something happens.\n\n### Webhook Analogy\nImagine setting up a notification system:\n- **You** provide your phone number (webhook URL)\n- **Service** calls you when something important happens\n- **You** don't have to keep checking - you get notified automatically\n\n### Common Webhook Examples\n- **GitHub**: Notify when code is pushed\n- **Stripe**: Alert when payment succeeds\n- **Forms**: Send data when someone submits a form\n- **Calendar**: Trigger when event starts\n\n## How n8n Uses APIs\n\n### HTTP Request Node\nThe most flexible way to work with any API. You can:\n- Send GET, POST, PUT, DELETE requests\n- Add custom headers (for authentication)\n- Include JSON/XML/form data in the body\n- Handle response data\n\n### Dedicated API Nodes\nn8n has built-in nodes for popular services:\n- **Google Sheets**, **Slack**, **GitHub**, etc.\n- Pre-configured authentication\n- Simplified parameters for common operations\n\n## How n8n Uses Webhooks\n\n### Webhook Node\nSets up an endpoint that other services can call:\n- **n8n provides a URL** like `https://your-n8n/webhook/123`\n- **External services send data** to that URL\n- **n8n processes** the incoming data and triggers your workflow\n- **You can respond** to the sender with data\n\n### Polling vs Webhooks\n**Polling** (checking repeatedly):\n- Schedule node runs every 5 minutes\n- HTTP Request asks \"Any new data?\"\n- Inefficient, might miss real-time events\n\n**Webhooks** (being notified):\n- n8n waits quietly\n- External service says \"Hey, new data for you!\"\n- Immediate, efficient, real-time\n\n--- \n\n## Data Flow Patterns\n\n### 1. Extract-Transform-Load (ETL)\n```\nWebhook/API → Extract Data → Transform → Load to Destination\n```\n\n### 2. Event-Response\n```\nEvent → Webhook → Process → Action → Response\n```\n\n### 3. Aggregation\n```\nMultiple Sources → Combine → Process → Single Output\n```\n\n### 4. Fan-Out\n```\nSingle Source → Process → Multiple Destinations\n```\n\n## Best Practices\n\n**Error Handling**\n- Use **\"Continue on Fail\"** for non-critical steps\n- Add **Catch nodes** to handle errors gracefully\n- **Log errors** to a monitoring service\n\n**Rate Limiting**\n- Respect API rate limits with **Wait nodes**\n- Use **queueing** for high-volume workflows\n- Implement **retry logic** for temporary failures\n\n**Security**\n- **Never hardcode** secrets in workflows\n- Use **n8n credentials** management\n- **Validate input** from webhooks\n- **Sanitize data** before processing\n\n**Performance**\n- **Filter early** - reduce data volume as soon as possible\n- Use **pagination** for large datasets\n- **Cache** frequently accessed data when appropriate\n\n## Testing API Workflows\n\n1. **Start with mock data** using Manual Trigger\n2. **Test individual API calls** with \"Test Step\"\n3. **Check response format** before processing\n4. **Handle edge cases** (empty responses, errors)\n5. **Monitor API quotas** during testing\n",
+        "height": 3216,
+        "width": 1072,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        48
+      ],
+      "id": "2a3a8a27-7195-4214-a431-9c9b571dac6d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "id": "76d63a5b-95e0-4d3f-abd9-fcb325f59214",
+      "name": "Start API Call",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "options": {}
+      },
+      "id": "e4c3c8bf-b7c9-446c-9cde-fe5297790d14",
+      "name": "Get Blog Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1248,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "cf4b3264-38d7-468c-862d-46cefc25f824",
+      "name": "Extract Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1440,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "path": "my-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "faf17bae-6dcd-4137-b809-f14d7e516325",
+      "name": "Wait for Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        576
+      ],
+      "webhookId": "webhook-001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d3e192ab-b410-4388-9ba4-d8bd1aedcfea",
+              "name": "message",
+              "value": "=Welcome {{ $json.query.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5d06bd5a-7629-4e1d-aafb-cedf7aa4b1de",
+      "name": "Log Incoming Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1248,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4c708075-5b6c-42fe-98cc-603dcd25f14a",
+      "name": "Send Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Example 1: Simple API Request (GET)",
+        "height": 384,
+        "width": 896,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        48
+      ],
+      "id": "2d777113-53c7-46cb-87f7-895db978738f",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Example 2: Webhook Receiver with Response",
+        "height": 352,
+        "width": 896,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        448
+      ],
+      "id": "8871b145-9cb3-4b63-998e-6fc115a9ae61",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start API Call": {
+      "main": [
+        [
+          {
+            "node": "Get Blog Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Blog Post": {
+      "main": [
+        [
+          {
+            "node": "Extract Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Webhook": {
+      "main": [
+        [
+          {
+            "node": "Log Incoming Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Incoming Data": {
+      "main": [
+        [
+          {
+            "node": "Send Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "032d20c8-9a32-41cd-b0c8-0c4b9b48145f",
+  "meta": {
+    "instanceId": "253ebe0fa0889258745727faa7bf3014a33ccdd40ea6f441485c645eb0d410c0"
+  },
+  "id": "LDADhBhquLP0szv3",
+  "tags": []
+}

@@ -1,0 +1,33 @@
+{
+  "name": "1.Introduction to Workflow Automation & n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 1. Introduction to Workflow Automation & n8n\n\n## What is Workflow Automation?\n\nWorkflow automation is the practice of using technology to automate manual, repetitive tasks and processes. Instead of performing the same actions over and over, you create a system that handles these tasks automatically based on predefined rules and triggers.\n\nImagine having a virtual assistant that:\n- Sends follow-up emails when someone fills out a contact form\n- Posts your blog content to social media automatically\n- Syncs customer information between different apps\n- Notifies your team when important events occur\n- Processes data without manual intervention\n\nThis is what workflow automation enables – saving time, reducing errors, and allowing you to focus on more valuable work.\n\n## Why Automate Workflows?\n\n- **Time Savings**: Automate repetitive tasks to free up hours each week\n- **Consistency**: Eliminate human error in repetitive processes\n- **Scalability**: Handle increased workload without proportional increase in effort\n- **Integration**: Connect different tools and systems that don't normally talk to each other\n- **Focus**: Let computers handle routine work so humans can focus on creative, strategic tasks\n\n## Enter n8n\n\n**n8n** (pronounced \"n-eight-n\") is a workflow automation tool that helps you connect different apps and services without writing code. Unlike some other automation tools:\n\n- **Open Source**: You can self-host it for free\n- **Fair Code**: Available under a sustainable license\n- **Visual Builder**: Create workflows by connecting nodes (building blocks)\n- **Powerful**: Handles complex workflows with conditional logic, data transformation, and error handling\n- **Flexible**: Works with thousands of apps through APIs and webhooks\n\n## What Makes n8n Special?\n\n**Visual Workflow Creation**\nInstead of writing complex code, you drag and connect nodes to create automation sequences. Each node performs a specific action, and together they form complete workflows.\n\n**Self-Hosting Option**\nYou can run n8n on your own server, keeping your data private and avoiding subscription fees. There's also a cloud version if you prefer not to manage infrastructure.\n\n**Extensible Architecture**\nIf n8n doesn't have a built-in integration for your favorite tool, you can create custom nodes or use HTTP requests to connect to any API.\n\n**Built for Technical Users**\nWhile accessible to beginners, n8n doesn't hide complexity – you have full control over data transformation, error handling, and workflow logic.\n\n## Real-World Examples\n\n- **Marketing**: Collect form submissions, add to CRM, send welcome email\n- **Development**: Get notified when servers go down, create issues from error reports\n- **E-commerce**: Process orders, update inventory, notify shipping department\n- **Personal Use**: Save email attachments to cloud storage, track expenses automatically\n\n## Getting Started Mindset\n\nThink of n8n as your **automation canvas**. You'll start with triggers (what starts the automation) and build sequences of actions (what happens next). Each step is clear, modifiable, and testable.\n\nIn the next sections, we'll explore the building blocks that make this possible, starting with nodes, triggers, and how to structure effective workflows.\n\n",
+        "height": 1520,
+        "width": 1008,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -96
+      ],
+      "id": "3b53d4f5-2f44-4c31-ad00-0e96ecee6d33",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bd762cce-ba2d-48a5-a965-505b968e9528",
+  "meta": {
+    "instanceId": "253ebe0fa0889258745727faa7bf3014a33ccdd40ea6f441485c645eb0d410c0"
+  },
+  "id": "vfAXhFJ7BV7EYVXb",
+  "tags": []
+}

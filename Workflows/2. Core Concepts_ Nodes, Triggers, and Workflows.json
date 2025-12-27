@@ -1,0 +1,595 @@
+{
+  "name": "2. Core Concepts: Nodes, Triggers, and Workflows",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 2. Core Concepts: Nodes, Triggers, and Workflows\n\nNow that we understand what workflow automation is and why n8n is a powerful tool for it, let's break down the fundamental building blocks you'll use to create automations.\n\n## Nodes: The Building Blocks\n\n**Nodes** are the individual units of functionality in n8n. Each node performs one specific action or task. Think of them as Lego bricks – each has a specific shape and purpose, and you combine them to build something more complex.\n\n### Types of Nodes\n\n**Trigger Nodes**\nThese start your workflow. They wait for something to happen, then kick off the automation. Common triggers include:\n- Schedule node (run at specific times)\n- Webhook node (listen for incoming data)\n- Polling nodes (check for new emails, files, etc.)\n\n**Action Nodes**\nThese perform tasks. They do something with the data they receive. Examples include:\n- Send an email\n- Create a database record\n- Post to social media\n- Transform data\n\n**Logic Nodes**\nThese control the flow of your workflow. They make decisions and route data differently based on conditions. Examples include:\n- IF node (branch based on conditions)\n- Switch node (multiple branches)\n- Merge node (combine data streams)\n- Wait node (pause execution)\n\n**Data Manipulation Nodes**\nThese transform, extract, or format your data. Examples include:\n- Function node (write custom JavaScript)\n- Spreadsheet node (parse CSV/Excel)\n- Date & Time node (format dates)\n\n## Understanding the Node Interface\n\nWhen you open a node, you'll see several key areas:\n\n**Parameters**\nSettings specific to that node. For an email node, this would include recipient, subject, and body.\n\n**Input**\nData coming into the node from previous nodes in the workflow.\n\n**Output**\nData leaving the node to go to the next node(s).\n\n**Execution Details**\nInformation about when the node ran, how long it took, and any data it processed.\n\n## Triggers: Starting Your Automation\n\nA **trigger** is what initiates your workflow. Every workflow needs at least one trigger node. The trigger determines:\n- **When** the workflow runs\n- **What data** the workflow starts with\n- **How often** it should execute\n\n### Common Trigger Patterns\n\n**Event-Based**\n\"Run when something happens\" – like receiving a webhook, new form submission, or file upload.\n\n**Schedule-Based**\n\"Run at specific times\" – like every day at 9 AM, every hour, or on the 1st of each month.\n\n**Manual**\n\"Run when I click execute\" – useful for testing or workflows you want to trigger on demand.\n\n## Workflows: Connecting Everything Together\n\nA **workflow** is a complete automation made by connecting multiple nodes. It defines:\n1. What triggers the automation\n2. What steps happen in what order\n3. How data flows between steps\n4. What happens in different scenarios (success, error, etc.)\n\n### Workflow Structure\n\n**Linear Workflows**\nSimple sequences where one node feeds directly into the next.\n\n```\nTrigger → Action 1 → Action 2 → Action 3\n```\n\n**Branching Workflows**\nWorkflows that split based on conditions.\n\n```\n                → Action A (if condition A)\nTrigger → IF Node \n                → Action B (if condition B)\n```\n\n**Parallel Workflows**\nMultiple actions happening simultaneously from the same trigger.\n\n```\n                    → Action A\nTrigger → Split     → Action B\n                    → Action C\n```\n\n### Data Flow Between Nodes\n\nEach node passes data to the next node. This data is organized into **items** – think of them as individual records or pieces of data flowing through your workflow.\n\nIf your trigger receives 5 form submissions, you'll have 5 items flowing through the workflow. Each node processes all items unless you configure it differently.\n\n## Putting It All Together\n\nHere's a simple example workflow:\n\n```\nSchedule Trigger (Daily at 9 AM)\n        ↓\n  HTTP Request Node (Fetch weather data)\n        ↓\n   Function Node (Extract temperature)\n        ↓\n    IF Node (Is temperature < freezing?)\n        ↓            ↓\n  [Yes]            [No]\n    ↓                ↓\nSend Alert       Log Data\n\"Freezing!\"      to Sheet\n```\n\nIn this workflow:\n- A **Schedule node** triggers the workflow daily at 9 AM\n- An **HTTP Request node** fetches data from a weather API\n- A **Function node** extracts just the temperature value\n- An **IF node** checks if it's below freezing\n- Based on the result, either an **Email node** sends an alert or a **Spreadsheet node** logs the data\n\n## Key Principles to Remember\n\n**One Node, One Job**\nKeep nodes focused on single tasks. If a node is doing too much, consider breaking it into multiple nodes.\n\n**Data In, Data Out**\nEvery node (except some triggers) receives data, processes it, and passes it along.\n\n**Error Handling is Built-in**\nn8n shows you exactly where failures occur, making debugging straightforward.\n\n**Test As You Build**\nExecute individual nodes to see what data they produce before connecting them to the next step.\n\n",
+        "height": 3280,
+        "width": 1264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        32
+      ],
+      "id": "964ed4af-0c23-4eb6-a0e8-0affbe7209bc",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Example 1: Basic Schedule Trigger with Edit Field",
+        "height": 480,
+        "width": 992,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        32
+      ],
+      "id": "4e076359-f3ce-4744-87f3-ae846c1ed9bb",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "df7e9ebc-ca98-4b64-86d2-c199a5543bf5",
+      "name": "Daily at 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        1328,
+        240
+      ],
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab36d9c3-c2b2-42ff-b4b5-cb0de4878108",
+              "name": "Message",
+              "value": "Hello from n8n!",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e1a325cf-0db4-4565-aa07-3b04291f6069",
+      "name": "Create Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1536,
+        240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0a80db74-f15c-4260-aff7-a331ac4ad306",
+      "name": "See Result Here",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-name",
+              "name": "name",
+              "value": "test user",
+              "type": "string"
+            },
+            {
+              "id": "set-age",
+              "name": "age",
+              "value": 25,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5d1fcbae-7a43-4dcf-9f1c-0fecbaf70c21",
+      "name": "Set Test Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1424,
+        736
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        736
+      ],
+      "id": "baafb43e-d1e0-4029-bcac-b0c3b43bdaf7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "## Example 2: Conditional Workflow with IF Node",
+        "height": 496,
+        "width": 992,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        528
+      ],
+      "id": "fe124f0a-6a25-4b2f-b856-76386f1e4a1a",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "res-adult",
+              "name": "result",
+              "value": "=ADULT: {{ $json.name }} is {{ $json.age }} years old",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ec2ae13a-1863-4d56-9669-f28378752150",
+      "name": "Adult Branch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1872,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "res-minor",
+              "name": "result",
+              "value": "=MINOR: {{ $json.name }} is only {{ $json.age }} years old",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2d19f89e-4f74-46c7-a2f7-c0a07a079b4b",
+      "name": "Minor Branch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1872,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "df86c640-9b93-4fd5-a6a9-8dfa6833a29f",
+              "leftValue": "={{ $json.age }}",
+              "rightValue": 18,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1616,
+        736
+      ],
+      "id": "90f74d1a-fbd7-4862-a69e-4883a07ba4c9",
+      "name": "Check If Adult"
+    },
+    {
+      "parameters": {
+        "content": "## Example 3: Data Transformation Workflow",
+        "height": 544,
+        "width": 992,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        1040
+      ],
+      "id": "0e2f4bc9-127e-4f2b-a181-16ee54a681e1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fn",
+              "name": "first_name",
+              "value": "john",
+              "type": "string"
+            },
+            {
+              "id": "ln",
+              "name": "last_name",
+              "value": "doe",
+              "type": "string"
+            },
+            {
+              "id": "em",
+              "name": "email",
+              "value": "john.doe@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5760540d-d781-4298-bd6c-d588ef4ca1c8",
+      "name": "Initialize User Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1184,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "full-name",
+              "name": "full_name",
+              "value": "={{ $json.first_name }} {{ $json.last_name }}",
+              "type": "string"
+            },
+            {
+              "id": "upper-name",
+              "name": "first_name_upper",
+              "value": "={{ $json.first_name.toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "c477e3e3-3575-49ae-b371-2a55f5027aae",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "914ce04c-6dc2-47cb-95ba-15e08dd29920",
+      "name": "Combine Names",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1408,
+        1264
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d71a049f-f6f6-44ad-b6de-dcbe7eb0ccef",
+      "name": "Final Result",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email-lower",
+              "name": "email_lowercase",
+              "value": "={{ $json.email.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "welcome-msg",
+              "name": "welcome_message",
+              "value": "=Welcome {{ $json.full_name }}! Your email is {{ $json.email.toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "418d687a-3e09-4676-b16a-f34e840530e8",
+      "name": "Create Message1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        1632,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Example 4: Multiple Items Workflow",
+        "height": 400,
+        "width": 992
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        1600
+      ],
+      "id": "b538c39b-ec81-4298-a7b5-c8eac7180e94",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "users",
+              "name": "users",
+              "type": "json",
+              "value": "={{\n[\n  { \"id\": 1, \"name\": \"Alice\", \"role\": \"admin\" },\n  { \"id\": 2, \"name\": \"Bob\", \"role\": \"editor\" },\n  { \"id\": 3, \"name\": \"Charlie\", \"role\": \"viewer\" }\n]\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75914129-67c1-4bf0-9a62-0dba98614198",
+      "name": "Input Users Array",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        1760
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "users",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        1760
+      ],
+      "id": "73cd7058-3429-4653-a77e-b8a10de31a30",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1856,
+        1760
+      ],
+      "id": "63ccac80-2344-4bcd-9b08-1f6e21cbf562",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "user_identifier",
+              "name": "user_identifier",
+              "value": "={{$json.name}} is {{$json.role}}",
+              "type": "string"
+            },
+            {
+              "id": "processed_at",
+              "name": "processed_at",
+              "value": "={{$now.format('yyyy-MM-dd / HH:mm:ss a')}}",
+              "type": "string"
+            },
+            {
+              "id": "889beb9f-69ab-4344-bb6c-9ef908a76567",
+              "name": "role",
+              "value": "={{ $json.role }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        1760
+      ],
+      "id": "43de45bd-eb1b-44e5-8491-60de7382bf20",
+      "name": "Process Each User"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily at 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Create Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Message": {
+      "main": [
+        [
+          {
+            "node": "See Result Here",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Test Data": {
+      "main": [
+        [
+          {
+            "node": "Check If Adult",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Test Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If Adult": {
+      "main": [
+        [
+          {
+            "node": "Adult Branch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Minor Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize User Data": {
+      "main": [
+        [
+          {
+            "node": "Combine Names",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Names": {
+      "main": [
+        [
+          {
+            "node": "Create Message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Message1": {
+      "main": [
+        [
+          {
+            "node": "Final Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Users Array": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Process Each User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each User": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "794fbd33-ef5b-4e2b-8e1c-39a82b88c622",
+  "meta": {
+    "instanceId": "253ebe0fa0889258745727faa7bf3014a33ccdd40ea6f441485c645eb0d410c0"
+  },
+  "id": "t7FOFFGz0VXbr7qf",
+  "tags": []
+}
